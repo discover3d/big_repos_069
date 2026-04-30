@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[sub_resource type="GDScript" id=1]
+script/source = "extends Command
+
+func _execute(_arguments: Array) -> void:
+	var new_entity: Entity = Worldspace.spawn_entity(_arguments[0])
+	if new_entity:
+		Console.print(\"Summoned \" + _arguments[0] + \".\")
+	else:
+		Console.error(\"Entity \\\"\" + _arguments[0] + \"\\\" not found.\")
+	if Worldspace.active_player != null:
+		new_entity.position = Worldspace.active_player.global_position + Vector2(randf(), randf()) * 32.0
+"
+
+[resource]
+script = SubResource( 1 )
+arguments = [ 1 ]
+description = "Summon an entity."

@@ -1,0 +1,130 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://environ/tileset/tileset-wall.tres" type="TileSet" id=1]
+[ext_resource path="res://levels/level.gd" type="Script" id=2]
+[ext_resource path="res://actor/key/key.tscn" type="PackedScene" id=3]
+[ext_resource path="res://actor/enemies/gusano.tscn" type="PackedScene" id=4]
+[ext_resource path="res://environ/tileset/tileset-decorator.tres" type="TileSet" id=6]
+[ext_resource path="res://assets/music/01-bach-little_fugue.mp3" type="AudioStream" id=7]
+[ext_resource path="res://actor/player/player.tscn" type="PackedScene" id=8]
+[ext_resource path="res://actor/door/door.tscn" type="PackedScene" id=10]
+
+[sub_resource type="DynamicFontData" id=5]
+font_path = "res://assets/font/chava/Chava-Regular.otf"
+
+[sub_resource type="DynamicFont" id=6]
+font_data = SubResource( 5 )
+
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 46.5, 8 )
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 49, 7.5 )
+
+[sub_resource type="RectangleShape2D" id=9]
+extents = Vector2( 30.25, 7.5 )
+
+[node name="level" type="Node2D"]
+script = ExtResource( 2 )
+room_n = "menu"
+room_s = "level13"
+room_e = "level04"
+room_w = "level03"
+
+[node name="tilemap" type="Node2D" parent="."]
+
+[node name="wall" type="TileMap" parent="tilemap"]
+scale = Vector2( 2, 2 )
+z_index = 2
+tile_set = ExtResource( 1 )
+cell_size = Vector2( 16, 16 )
+cell_quadrant_size = 32
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+show_collision = true
+format = 1
+tile_data = PoolIntArray( 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, 65543, 0, 0, 65544, 0, 0, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65548, 0, 0, 65549, 0, 0, 65550, 0, 0, 65551, 0, 0, 65552, 0, 0, 65553, 0, 0, 65554, 0, 0, 65555, 0, 0, 65556, 0, 0, 65557, 0, 0, 65558, 0, 0, 65559, 0, 0, 65560, 0, 0, 65561, 0, 0, 65562, 0, 0, 65563, 0, 0, 65564, 0, 0, 65565, 0, 0, 65566, 0, 0, 65567, 0, 0, 131072, 0, 0, 131103, 0, 0, 196608, 0, 0, 196639, 0, 0, 262144, 0, 0, 262167, 4, 0, 262169, 4, 0, 262170, 5, 0, 262175, 0, 0, 327680, 0, 0, 327711, 0, 0, 393247, 0, 0, 524288, 0, 0, 524289, 0, 0, 524290, 0, 0, 524291, 0, 0, 524292, 0, 0, 524293, 0, 0, 524294, 0, 0, 524295, 0, 0, 524308, 5, 0, 524313, 0, 0, 524314, 0, 0, 589824, 0, 0, 589825, 0, 0, 589826, 0, 0, 589827, 0, 0, 589828, 0, 0, 589829, 0, 0, 589830, 0, 0, 589831, 0, 0, 589849, 18, 0, 589850, 18, 0, 589853, 0, 0, 589854, 0, 0, 589855, 0, 0, 655360, 0, 0, 655381, 0, 0, 655382, 0, 0, 655389, 0, 0, 655390, 0, 0, 655391, 0, 0, 720896, 0, 0, 720927, 0, 0, 786432, 0, 0, 786442, 0, 0, 786443, 0, 0, 786444, 3, 0, 786445, 5, 0, 786457, 0, 0, 786458, 0, 0, 851968, 0, 0, 851978, 0, 0, 851979, 0, 0, 983039, 13, 0, 917504, 0, 0, 917533, 0, 0, 917534, 0, 0, 917535, 0, 0, 1048575, 13, 0, 983040, 0, 0, 983044, 0, 0, 983054, 0, 0, 983055, 0, 0, 983056, 0, 0, 983057, 0, 0, 983058, 0, 0, 983059, 0, 0, 983060, 0, 0, 983061, 0, 0, 983069, 0, 0, 983070, 0, 0, 983071, 0, 0, 1048576, 0, 0, 1048580, 0, 0, 1048590, 0, 0, 1048597, 0, 0, 1048601, 0, 0, 1048602, 0, 0, 1048603, 0, 0, 1048607, 0, 0, 1114112, 0, 0, 1114116, 0, 0, 1114117, 0, 0, 1114118, 0, 0, 1114122, 0, 0, 1114123, 0, 0, 1114124, 0, 0, 1114126, 0, 0, 1114133, 0, 0, 1114134, 17, 0, 1114135, 17, 0, 1114136, 17, 0, 1114137, 0, 0, 1114139, 0, 0, 1114140, 17, 0, 1114141, 17, 0, 1114142, 17, 0, 1114143, 0, 0, 1179648, 0, 0, 1179662, 0, 0, 1179669, 0, 0, 1179670, 0, 0, 1179671, 0, 0, 1179672, 0, 0, 1179673, 0, 0, 1179675, 0, 0, 1179676, 0, 0, 1179677, 0, 0, 1179678, 0, 0, 1179679, 0, 0 )
+
+[node name="back" type="TileMap" parent="tilemap"]
+modulate = Color( 0.32549, 0.32549, 0.32549, 1 )
+scale = Vector2( 2, 2 )
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+format = 1
+
+[node name="front" type="TileMap" parent="tilemap"]
+scale = Vector2( 2, 2 )
+z_index = 10
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+format = 1
+
+[node name="canvas" type="CanvasLayer" parent="tilemap"]
+layer = -2
+
+[node name="color" type="ColorRect" parent="tilemap/canvas"]
+margin_right = 1024.0
+margin_bottom = 600.0
+color = Color( 0.00392157, 0.00392157, 0.00392157, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="effects" type="Node2D" parent="."]
+
+[node name="music" type="AudioStreamPlayer" parent="effects"]
+stream = ExtResource( 7 )
+volume_db = -20.091
+autoplay = true
+
+[node name="keys" type="Label" parent="effects"]
+margin_left = 48.0
+margin_top = 8.0
+margin_right = 85.0
+margin_bottom = 28.0
+custom_fonts/font = SubResource( 6 )
+text = "Keys: 0"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="temp" type="Node2D" parent="."]
+
+[node name="platforms" type="Node2D" parent="."]
+
+[node name="door2" parent="platforms" instance=ExtResource( 10 )]
+position = Vector2( 1008, 416 )
+keys = 3
+
+[node name="keys" type="Node2D" parent="."]
+
+[node name="key1" parent="keys" instance=ExtResource( 3 )]
+position = Vector2( 850, 498 )
+
+[node name="key2" parent="keys" instance=ExtResource( 3 )]
+position = Vector2( 175, 531 )
+
+[node name="enemies" type="Node2D" parent="."]
+
+[node name="enemy2" parent="enemies" instance=ExtResource( 4 )]
+position = Vector2( 571, 468 )
+
+[node name="pinchos" type="Area2D" parent="enemies" groups=["enemy"]]
+position = Vector2( 50, 0 )
+
+[node name="shape" type="CollisionShape2D" parent="enemies/pinchos"]
+position = Vector2( 701, 563 )
+shape = SubResource( 7 )
+
+[node name="shape2" type="CollisionShape2D" parent="enemies/pinchos"]
+position = Vector2( 893, 564 )
+shape = SubResource( 8 )
+
+[node name="shape3" type="CollisionShape2D" parent="enemies/pinchos"]
+position = Vector2( 779.75, 297.5 )
+shape = SubResource( 9 )
+
+[node name="player" parent="." instance=ExtResource( 8 )]
+position = Vector2( 49, 243 )
+z_index = 4

@@ -1,0 +1,157 @@
+[gd_scene load_steps=16 format=2]
+
+[ext_resource path="res://environ/tileset/tileset-wall.tres" type="TileSet" id=1]
+[ext_resource path="res://levels/level.gd" type="Script" id=2]
+[ext_resource path="res://actor/key/key.tscn" type="PackedScene" id=3]
+[ext_resource path="res://actor/enemies/gusano.tscn" type="PackedScene" id=4]
+[ext_resource path="res://actor/enemies/murcielago.tscn" type="PackedScene" id=5]
+[ext_resource path="res://environ/tileset/tileset-decorator.tres" type="TileSet" id=6]
+[ext_resource path="res://assets/music/01-bach-little_fugue.mp3" type="AudioStream" id=7]
+[ext_resource path="res://actor/player/player.tscn" type="PackedScene" id=8]
+[ext_resource path="res://environ/stairs/stairs.tscn" type="PackedScene" id=9]
+[ext_resource path="res://actor/door/door.tscn" type="PackedScene" id=10]
+
+[sub_resource type="DynamicFontData" id=5]
+font_path = "res://assets/font/chava/Chava-Regular.otf"
+
+[sub_resource type="DynamicFont" id=6]
+font_data = SubResource( 5 )
+
+[sub_resource type="RectangleShape2D" id=14]
+extents = Vector2( 5.5, 147 )
+
+[sub_resource type="RectangleShape2D" id=9]
+extents = Vector2( 30, 6 )
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2( 394.5, 14.875 )
+
+[node name="level" type="Node2D"]
+script = ExtResource( 2 )
+room_n = "level06"
+room_s = "level06"
+room_e = "level08"
+room_w = "level05"
+
+[node name="tilemap" type="Node2D" parent="."]
+
+[node name="wall" type="TileMap" parent="tilemap"]
+scale = Vector2( 2, 2 )
+z_index = 2
+tile_set = ExtResource( 1 )
+cell_size = Vector2( 16, 16 )
+cell_quadrant_size = 32
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+show_collision = true
+format = 1
+tile_data = PoolIntArray( 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, 65543, 0, 0, 65544, 0, 0, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65548, 0, 0, 65549, 0, 0, 65550, 0, 0, 65551, 0, 0, 65552, 0, 0, 65553, 0, 0, 65554, 0, 0, 65555, 0, 0, 65556, 0, 0, 65557, 0, 0, 65558, 0, 0, 65559, 0, 0, 65560, 0, 0, 65561, 0, 0, 65562, 0, 0, 65563, 0, 0, 65564, 0, 0, 65565, 0, 0, 65566, 0, 0, 65567, 0, 0, 131072, 0, 0, 131073, 1073741824, 0, 131074, 1073741824, 0, 131075, 1073741824, 0, 131076, 1073741824, 0, 131077, 1073741824, 0, 131080, 1073741838, 0, 131093, 1073741824, 0, 131094, 1073741824, 0, 131103, 1073741824, 0, 196608, 0, 0, 196609, 1073741824, 0, 196610, 1073741824, 0, 196611, 1073741824, 0, 196612, 1073741824, 0, 196613, 1073741824, 0, 196616, 1073741838, 0, 196629, 1073741824, 0, 196630, 1073741824, 0, 262144, 0, 0, 262145, 1073741824, 0, 262146, 1073741824, 0, 262147, 1073741824, 0, 262148, 1073741824, 0, 262149, 1073741824, 0, 262152, 1073741838, 0, 262165, 1073741824, 0, 262166, 1073741824, 0, 327680, 0, 0, 327681, 1073741824, 0, 327682, 1073741824, 0, 327683, 1073741824, 0, 327684, 1073741824, 0, 327685, 1073741824, 0, 327688, 1073741838, 0, 327689, 1073741824, 0, 327690, 1073741824, 0, 327691, 1073741824, 0, 327692, 1073741824, 0, 327693, 1073741824, 0, 327694, 1073741824, 0, 327695, 1073741824, 0, 327696, 1073741824, 0, 327697, 1073741824, 0, 327698, 1073741824, 0, 327699, 1073741824, 0, 327700, 1073741824, 0, 327701, 1073741824, 0, 327702, 1073741824, 0, 327708, 1073741824, 0, 327709, 1073741824, 0, 327710, 1073741824, 0, 327711, 0, 0, 393244, 1073741824, 0, 393245, 1073741824, 0, 393246, 1073741824, 0, 393247, 1073741824, 0, 458783, 1073741824, 0, 524288, 1073741824, 0, 524289, 1073741824, 0, 524290, 1073741824, 0, 524291, 1073741824, 0, 524292, 1073741824, 0, 524293, 1073741824, 0, 524294, 1073741824, 0, 524295, 1073741824, 0, 524296, 1073741824, 0, 524319, 1073741824, 0, 589824, 0, 0, 589825, 0, 0, 589826, 0, 0, 589827, 0, 0, 589828, 1073741824, 0, 589829, 1073741824, 0, 589830, 1073741824, 0, 589831, 1073741824, 0, 589832, 1073741824, 0, 655360, 0, 0, 655370, 1073741824, 0, 655371, 1073741824, 0, 655372, 1073741824, 0, 720896, 1073741824, 0, 720921, 1073741824, 0, 720922, 1073741824, 0, 720925, 1073741824, 0, 720926, 1073741824, 0, 720927, 0, 0, 786432, 1073741824, 0, 786439, 1073741824, 0, 786447, 1073741824, 0, 786448, 1073741824, 0, 786449, 1073741824, 0, 786457, 1073741824, 0, 786458, 1073741824, 0, 786461, 1073741824, 0, 786462, 1073741824, 0, 786463, 0, 0, 851968, 0, 0, 851975, 1073741824, 0, 851999, 0, 0, 917504, 0, 0, 917505, 1073741824, 0, 917506, 1073741824, 0, 917507, 1073741824, 0, 917508, 1073741824, 0, 917509, 1073741824, 0, 917510, 1073741824, 0, 917511, 1073741824, 0, 917535, 0, 0, 983040, 0, 0, 983041, 1073741824, 0, 983042, 1073741824, 0, 983043, 1073741824, 0, 983044, 1073741824, 0, 983045, 1073741824, 0, 983046, 1073741824, 0, 983047, 1073741824, 0, 983071, 0, 0, 1048576, 0, 0, 1048577, 1073741824, 0, 1048578, 1073741824, 0, 1048579, 1073741824, 0, 1048580, 1073741824, 0, 1048581, 1073741824, 0, 1048582, 1073741824, 0, 1048583, 1073741824, 0, 1048607, 0, 0, 1114112, 0, 0, 1114113, 1073741824, 0, 1114114, 1073741824, 0, 1114115, 1073741824, 0, 1114116, 1073741824, 0, 1114117, 1073741824, 0, 1114118, 1073741824, 0, 1114119, 1073741824, 0, 1114120, 1073741842, 0, 1114121, 1073741842, 0, 1114122, 1073741842, 0, 1114123, 1073741842, 0, 1114124, 1073741842, 0, 1114125, 1073741842, 0, 1114126, 1073741842, 0, 1114127, 1073741842, 0, 1114128, 1073741842, 0, 1114129, 1073741842, 0, 1114130, 1073741842, 0, 1114131, 1073741842, 0, 1114132, 1073741842, 0, 1114133, 1073741842, 0, 1114134, 1073741842, 0, 1114135, 1073741842, 0, 1114136, 1073741842, 0, 1114137, 1073741842, 0, 1114138, 1073741842, 0, 1114139, 1073741842, 0, 1114140, 1073741842, 0, 1114141, 1073741842, 0, 1114142, 1073741842, 0, 1114143, 0, 0, 1179648, 0, 0, 1179649, 0, 0, 1179650, 0, 0, 1179651, 0, 0, 1179652, 0, 0, 1179653, 0, 0, 1179654, 0, 0, 1179655, 0, 0, 1179656, 0, 0, 1179657, 0, 0, 1179658, 0, 0, 1179659, 0, 0, 1179660, 0, 0, 1179661, 0, 0, 1179662, 1073741824, 0, 1179663, 1073741824, 0, 1179664, 1073741824, 0, 1179665, 1073741824, 0, 1179666, 1073741824, 0, 1179667, 0, 0, 1179668, 0, 0, 1179669, 0, 0, 1179670, 0, 0, 1179671, 0, 0, 1179672, 0, 0, 1179673, 0, 0, 1179674, 0, 0, 1179675, 0, 0, 1179676, 1073741824, 0, 1179677, 1073741824, 0, 1179678, 1073741824, 0, 1179679, 0, 0 )
+
+[node name="back" type="TileMap" parent="tilemap"]
+modulate = Color( 0.32549, 0.32549, 0.32549, 1 )
+scale = Vector2( 2, 2 )
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+format = 1
+tile_data = PoolIntArray( 1900589, 3, 0 )
+
+[node name="front" type="TileMap" parent="tilemap"]
+scale = Vector2( 2, 2 )
+z_index = 10
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+format = 1
+tile_data = PoolIntArray( 1900589, 3, 0 )
+
+[node name="canvas" type="CanvasLayer" parent="tilemap"]
+layer = -2
+
+[node name="color" type="ColorRect" parent="tilemap/canvas"]
+margin_right = 1024.0
+margin_bottom = 600.0
+color = Color( 0.00392157, 0.00392157, 0.00392157, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="effects" type="Node2D" parent="."]
+
+[node name="music" type="AudioStreamPlayer" parent="effects"]
+stream = ExtResource( 7 )
+volume_db = -20.091
+autoplay = true
+
+[node name="keys" type="Label" parent="effects"]
+margin_left = 48.0
+margin_top = 8.0
+margin_right = 118.0
+margin_bottom = 33.0
+custom_fonts/font = SubResource( 6 )
+text = "Keys: 0"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="temp" type="Node2D" parent="."]
+
+[node name="platforms" type="Node2D" parent="."]
+
+[node name="door" parent="platforms" instance=ExtResource( 10 )]
+position = Vector2( 1007, 321 )
+
+[node name="stairs2" parent="platforms" instance=ExtResource( 9 )]
+
+[node name="shape2" type="CollisionShape2D" parent="platforms/stairs2"]
+position = Vector2( 272, 46 )
+shape = SubResource( 14 )
+
+[node name="suelo1" type="Node" parent="platforms"]
+
+[node name="suelo2" type="Node2D" parent="platforms"]
+
+[node name="suelo3" type="Node2D" parent="platforms"]
+
+[node name="keys" type="Node2D" parent="."]
+
+[node name="key1" parent="keys" instance=ExtResource( 3 )]
+position = Vector2( 658, 114 )
+
+[node name="key2" parent="keys" instance=ExtResource( 3 )]
+position = Vector2( 48, 434 )
+
+[node name="key3" parent="keys" instance=ExtResource( 3 )]
+position = Vector2( 944, 149 )
+
+[node name="enemies" type="Node2D" parent="."]
+
+[node name="murcielago" parent="enemies" instance=ExtResource( 5 )]
+position = Vector2( 464, 76 )
+z_index = 2
+x_min = -90
+
+[node name="murcielago2" parent="enemies" instance=ExtResource( 5 )]
+position = Vector2( 142, 401 )
+z_index = 2
+x_min = -90
+y_min = -32
+y_max = 64
+
+[node name="enemy3" parent="enemies" instance=ExtResource( 4 )]
+position = Vector2( 491, 148 )
+x_min = -96
+x_max = 96
+
+[node name="pinchos" type="Area2D" parent="enemies" groups=["enemy"]]
+
+[node name="shape3" type="CollisionShape2D" parent="enemies/pinchos" groups=["enemy"]]
+position = Vector2( 225, 567 )
+shape = SubResource( 9 )
+
+[node name="shape4" type="CollisionShape2D" parent="enemies/pinchos" groups=["enemy"]]
+position = Vector2( 614.5, 578 )
+shape = SubResource( 10 )
+
+[node name="player" parent="." instance=ExtResource( 8 )]
+position = Vector2( 16, 243 )
+z_index = 4
